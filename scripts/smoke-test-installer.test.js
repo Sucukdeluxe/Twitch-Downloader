@@ -59,6 +59,14 @@ test('real installer smoke accepts the git.example.invalid Gitea Windows Actions
     RUNNER_OS: 'Windows',
     RUNNER_TEMP: 'C:\\runner-temp'
   }, 'win32'));
+  assert.doesNotThrow(() => assertHostedWindowsCi({
+    CI: 'true',
+    GITEA_ACTIONS: 'true',
+    GITHUB_RUN_ID: '456',
+    GITHUB_SERVER_URL: 'https://git.example.invalid',
+    RUNNER_OS: 'windows',
+    RUNNER_TEMP: 'C:\\runner-temp'
+  }, 'win32'));
 });
 
 test('installer phases cover current user then all users with scope-correct paths', () => {
